@@ -4,6 +4,20 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>রয়্যাল চেস — Stockfish 19 ইলো ফাইট এরিনা</title>
+<meta name="description" content="রয়্যাল চেস — ব্রাউজারেই Stockfish 19 ইঞ্জিনের বিরুদ্ধে বা AI বনাম AI ইলো ফাইট খেলুন। লাইভ ইভ্যালুয়েশন, অ্যানালিটিক্স চার্ট ও স্কোরবোর্ডসহ সম্পূর্ণ বাংলা দাবা অ্যাপ।" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#0f766e" />
+<link rel="canonical" href="https://rahadhossain99.github.io/chess-fish/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230f766e'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='white'%3E%E2%99%9B%3C/text%3E%3C/svg%3E" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="রয়্যাল চেস" />
+<meta property="og:title" content="রয়্যাল চেস — Stockfish 19 ইলো ফাইট এরিনা" />
+<meta property="og:description" content="ব্রাউজারেই Stockfish 19-এর বিরুদ্ধে খেলুন বা AI বনাম AI ইলো ফাইট দেখুন — লাইভ বিশ্লেষণ ও স্কোরবোর্ডসহ বাংলা দাবা।" />
+<meta property="og:url" content="https://rahadhossain99.github.io/chess-fish/" />
+<meta property="og:locale" content="bn_BD" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="রয়্যাল চেস — Stockfish 19 ইলো ফাইট এরিনা" />
+<meta name="twitter:description" content="ব্রাউজারেই Stockfish 19-এর বিরুদ্ধে খেলুন বা AI বনাম AI ইলো ফাইট দেখুন।" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1186,6 +1200,33 @@
     .coord { font-size: 0.52rem; }
     .rings-row { grid-template-columns: 1fr; }
   }
+  /* Touch targets, focus, dark mode */
+  .btn, .icon-btn, .mode-tab, .preset-btn { min-height: 44px; }
+  .preset-btn { padding: 8px 12px; font-size: 0.78rem; }
+  .mode-tab { padding: 10px 13px; }
+  .icon-btn { padding: 10px 13px; }
+  button:focus-visible, input:focus-visible, select:focus-visible, .sq:focus-visible {
+    outline: 3px solid var(--info); outline-offset: 2px;
+  }
+  .sq:focus-visible { outline-offset: -3px; z-index: 2; }
+  .engine-note { font-size: 0.72rem; color: var(--text-muted); margin-top: 6px; line-height: 1.5; }
+  body.dark-mode {
+    --bg: #0b1220; --surface: #131c2e; --surface-alt: #1b2740;
+    --border: #2a3a57; --text: #e8edf5; --text-muted: #a7b3c6;
+    --accent: #2dd4bf; --accent-hover: #5eead4; --accent-soft: #123a3a;
+    --shadow: 0 10px 30px rgba(0,0,0,0.45);
+  }
+  body.dark-mode .btn-danger { background: #3a1620; border-color: #7f1d2d; }
+  @media (max-width: 520px) {
+    .brand p { display: none; }
+    .brand h1 { font-size: 1rem; }
+    .brand-icon { width: 32px; height: 32px; font-size: 18px; }
+    .header-inner { gap: 8px; }
+    .header-actions { width: 100%; justify-content: space-between; }
+    .mode-tabs { flex: 1; }
+    .mode-tab { flex: 1; padding: 10px 4px; font-size: 0.76rem; }
+    .btn { padding: 10px 12px; font-size: 0.8rem; }
+  }
 </style>
 </head>
 <body>
@@ -1201,12 +1242,13 @@
     </div>
     <div class="header-actions">
       <div class="mode-tabs" role="tablist">
-        <button class="mode-tab active" data-mode="aivai">AI বনাম AI</button>
-        <button class="mode-tab" data-mode="hvai">আপনি বনাম AI</button>
-        <button class="mode-tab" data-mode="hvh">২ জন</button>
+        <button class="mode-tab active" role="tab" aria-selected="true" data-mode="aivai">AI বনাম AI</button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-mode="hvai">আপনি বনাম AI</button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-mode="hvh">২ জন</button>
       </div>
       <button class="icon-btn active" id="btnSound" title="সাউন্ড টগল">🔊 সাউন্ড</button>
       <button class="icon-btn" id="btnTheme" title="বোর্ড থিম">🎨 থিম</button>
+      <button class="icon-btn" id="btnDark" title="ডার্ক মোড চালু/বন্ধ" aria-pressed="false">🌙 ডার্ক</button>
     </div>
   </div>
 </header>
@@ -1264,7 +1306,7 @@
     </div>
 
     <!-- Status Banner -->
-    <div class="status-banner" id="statusBanner">
+    <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
       <span id="statusText">ফাইট শুরু করতে "ফাইট শুরু করুন" চাপুন অথবা ইলো পরিবর্তন করুন।</span>
       <span id="moveCountBadge" style="font-family:Inter,sans-serif;font-size:0.78rem;color:var(--text-muted);">চাল: 0</span>
     </div>
@@ -1296,10 +1338,10 @@
       <!-- White Elo -->
       <div class="elo-box">
         <div class="elo-header">
-          <span>♔ সাদা খেলোয়াড়ের Elo <span class="elo-tier" id="wTier">(ক্লাব)</span></span>
+          <label for="wEloSlider">♔ সাদা খেলোয়াড়ের Elo <span class="elo-tier" id="wTier">(ক্লাব)</span></label>
           <span class="elo-val" id="wEloVal">1200</span>
         </div>
-        <input type="range" id="wEloSlider" min="200" max="3200" step="50" value="1200" />
+        <input type="range" id="wEloSlider" aria-label="সাদা খেলোয়াড়ের Elo" min="200" max="3200" step="50" value="1200" />
         <div class="preset-row" data-target="w">
           <button class="preset-btn" data-elo="400">৪০০</button>
           <button class="preset-btn" data-elo="800">৮০০</button>
@@ -1313,10 +1355,10 @@
       <!-- Black Elo -->
       <div class="elo-box">
         <div class="elo-header">
-          <span>♚ কালো খেলোয়াড়ের Elo <span class="elo-tier" id="bTier">(মাস্টার)</span></span>
+          <label for="bEloSlider">♚ কালো খেলোয়াড়ের Elo <span class="elo-tier" id="bTier">(মাস্টার)</span></label>
           <span class="elo-val" id="bEloVal">1800</span>
         </div>
-        <input type="range" id="bEloSlider" min="200" max="3200" step="50" value="1800" />
+        <input type="range" id="bEloSlider" aria-label="কালো খেলোয়াড়ের Elo" min="200" max="3200" step="50" value="1800" />
         <div class="preset-row" data-target="b">
           <button class="preset-btn" data-elo="400">৪০০</button>
           <button class="preset-btn" data-elo="800">৮০০</button>
@@ -1351,13 +1393,14 @@
         <button class="preset-btn" id="btnToggleSF" title="লোকাল Stockfish 19 WASM ইঞ্জিন চালু/বন্ধ করুন">SF 19 চালু</button>
       </div>
 
+      <p class="engine-note" id="engineEloNote">নোট: বিল্ট-ইন ইঞ্জিনের আসল শক্তি সর্বোচ্চ প্রায় ১৭০০ Elo পর্যন্ত; তার বেশি Elo লেবেলের পূর্ণ শক্তি পেতে Stockfish 19 চালু করুন (প্রথম AI চালের আগে নিজে থেকে লোড হবে)।</p>
       <div class="toggle-row">
         <div>
-          <span>সমান ইলো = ড্র নিয়ম</span>
-          <small>দুইজনের Elo সমান হলে জিরো-নয়েজ সমশক্তি ও সমতায় ড্র</small>
+          <span>সমান ইলো = ড্র নিয়ম (ঐচ্ছিক হাউস রুল)</span>
+          <small>এটি দাবার অফিসিয়াল নিয়ম নয়। চালু করলে সমান Elo-তে সমতায় থাকা খেলা জোর করে ড্র ঘোষণা হবে।</small>
         </div>
         <label class="switch-wrap" title="সমান ইলোতে ড্র নিয়ম চালু/বন্ধ">
-          <input type="checkbox" id="equalEloDrawToggle" checked />
+          <input type="checkbox" id="equalEloDrawToggle" />
           <span class="switch-slider"></span>
         </label>
       </div>
@@ -1585,7 +1628,7 @@
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (() => {
@@ -1719,6 +1762,17 @@
     };
   }
 
+  function epCapturePossible(s) {
+    if (s.enPassant === -1) return false;
+    const ep = s.enPassant, c = ep % 8;
+    // Capturing pawn sits beside the double-pushed pawn: one rank behind ep square
+    const pawnRow = s.turn === 'w' ? Math.floor(ep / 8) + 1 : Math.floor(ep / 8) - 1;
+    if (pawnRow < 0 || pawnRow > 7) return false;
+    const want = s.turn + 'P';
+    return (c > 0 && s.board[pawnRow * 8 + c - 1] === want) ||
+           (c < 7 && s.board[pawnRow * 8 + c + 1] === want);
+  }
+
   function stateToFEN(s) {
     let fen = '';
     for (let r = 0; r < 8; r++) {
@@ -1740,12 +1794,12 @@
     if (s.castling.bK) castle += 'k';
     if (s.castling.bQ) castle += 'q';
     if (!castle) castle = '-';
-    const ep = s.enPassant === -1 ? '-' : FILES[s.enPassant % 8] + (8 - Math.floor(s.enPassant / 8));
+    const ep = epCapturePossible(s) ? FILES[s.enPassant % 8] + (8 - Math.floor(s.enPassant / 8)) : '-';
     return `${fen} ${s.turn} ${castle} ${ep} ${s.halfMove} ${s.fullMove}`;
   }
 
   function posKey(s) {
-    const ep = s.enPassant === -1 ? '-' : s.enPassant;
+    const ep = epCapturePossible(s) ? s.enPassant : '-';
     const c = (s.castling.wK?1:0)+(s.castling.wQ?2:0)+(s.castling.bK?4:0)+(s.castling.bQ?8:0);
     return s.board.join('') + '|' + s.turn + '|' + c + '|' + ep;
   }
@@ -2258,26 +2312,54 @@
   let sfWorker = null;
   let sfReady = false;
   let useStockfish = false;
-  let sfPendingResolve = null;
+  let sfPendingResolve = null; // { id, cb }
   let sfReadyResolvers = [];
+  let sfRequestSeq = 0;
+  let sfCancelledBestmoves = 0; // stale bestmove lines to ignore after stop/timeout
+  let sfQueue = Promise.resolve(); // serialize searches: hint and AI move never overlap
+  let sfWanted = true; // load lazily on first AI move / hint, not on page open
+  let sfLoadPromise = null;
   let sfLastInfo = { depth: 1, nodes: 0, cp: 0, mate: null, pv: '' };
 
-  function waitSfReady() {
+  function waitSfReady(timeoutMs = 3000) {
     return new Promise((resolve) => {
-      if (!sfWorker) return resolve(false);
-      sfReadyResolvers.push(resolve);
-      sfWorker.postMessage('isready');
+      if (!sfWorker || !sfReady) return resolve(false);
+      let done = false;
+      const finish = (v) => { if (!done) { done = true; resolve(v); } };
+      sfReadyResolvers.push(finish);
+      setTimeout(() => finish(false), timeoutMs);
+      try { sfWorker.postMessage('isready'); } catch (e) { finish(false); }
     });
+  }
+
+  // Lazy-load Stockfish (1.8 MB wasm) only when first needed.
+  function ensureStockfish() {
+    if (sfReady && sfWorker) return Promise.resolve(true);
+    if (!sfWanted) return Promise.resolve(false);
+    if (sfLoadPromise) return sfLoadPromise;
+    sfLoadPromise = new Promise((resolve) => {
+      initLocalStockfish(true);
+      const started = Date.now();
+      const tick = () => {
+        if (sfReady && sfWorker) { sfLoadPromise = null; resolve(true); }
+        else if (Date.now() - started > 11000) { sfLoadPromise = null; resolve(false); }
+        else setTimeout(tick, 150);
+      };
+      tick();
+    });
+    return sfLoadPromise;
   }
 
   function initLocalStockfish(auto = false) {
     if (sfWorker) {
       if (!auto) {
         useStockfish = !useStockfish;
+        sfWanted = useStockfish;
         updateEngineUI();
       }
       return;
     }
+    if (!auto) sfWanted = true;
     const dot = document.getElementById('engineDot');
     const txt = document.getElementById('engineStatusText');
     dot.classList.add('loading');
@@ -2301,7 +2383,7 @@
           clearTimeout(timeout);
           sfWorker = w;
           sfReady = true;
-          useStockfish = true;
+          useStockfish = sfWanted;
           updateEngineUI();
           if (!auto) showToast('আসল Stockfish 19 WASM চালু হয়েছে!');
         } else if (line === 'readyok') {
@@ -2309,12 +2391,14 @@
             const cb = sfReadyResolvers.shift();
             cb(true);
           }
-        } else if (line.startsWith('bestmove') && sfPendingResolve) {
+        } else if (line.startsWith('bestmove')) {
+          if (sfCancelledBestmoves > 0) { sfCancelledBestmoves--; return; }
+          if (!sfPendingResolve) return;
           const parts = line.split(/\s+/);
           const uci = parts[1];
-          const cb = sfPendingResolve;
+          const pending = sfPendingResolve;
           sfPendingResolve = null;
-          cb({ uci, lastInfo: { ...sfLastInfo } });
+          pending.cb({ uci, lastInfo: { ...sfLastInfo }, requestId: pending.id });
         } else if (line.startsWith('info ')) {
           const dM = line.match(/depth (\d+)/);
           const nM = line.match(/nodes (\d+)/);
@@ -2353,12 +2437,19 @@
     initLocalStockfish(false);
   }
 
-  async function askStockfishMove(s, elo) {
+  function askStockfishMove(s, elo) {
+    const run = () => askStockfishMoveInner(s, elo);
+    const p = sfQueue.then(run, run);
+    sfQueue = p.catch(() => {});
+    return p;
+  }
+
+  async function askStockfishMoveInner(s, elo) {
     if (!sfWorker || !sfReady) return null;
+    const requestId = ++sfRequestSeq;
     sfLastInfo = { depth: 1, nodes: 0, cp: 0, mate: null, pv: '' };
     const fen = stateToFEN(s);
 
-    sfWorker.postMessage('stop');
     if (elo >= 3195) {
       sfWorker.postMessage('setoption name UCI_LimitStrength value false');
       sfWorker.postMessage('setoption name Skill Level value 20');
@@ -2376,7 +2467,8 @@
       sfWorker.postMessage('setoption name Skill Level value ' + skill);
     }
 
-    await waitSfReady();
+    const ready = await waitSfReady();
+    if (!ready || !sfWorker) return null;
     sfWorker.postMessage('position fen ' + fen);
 
     let goCmd = 'go movetime 450';
@@ -2390,14 +2482,15 @@
 
     return new Promise((resolve) => {
       const safety = setTimeout(() => {
-        if (sfPendingResolve) {
-          const cb = sfPendingResolve;
+        if (sfPendingResolve && sfPendingResolve.id === requestId) {
+          const pending = sfPendingResolve;
           sfPendingResolve = null;
+          sfCancelledBestmoves++; // the stopped search's bestmove must be ignored
           try { sfWorker.postMessage('stop'); } catch(e) {}
-          cb(null);
+          pending.cb(null);
         }
       }, 6000);
-      sfPendingResolve = (res) => { clearTimeout(safety); resolve(res); };
+      sfPendingResolve = { id: requestId, cb: (res) => { clearTimeout(safety); resolve(res); } };
       sfWorker.postMessage(goCmd);
     });
   }
@@ -2416,6 +2509,10 @@
       txt.textContent = 'বিল্ট-ইন দ্রুত ইঞ্জিন (চালু)';
       btn.textContent = sfReady ? 'SF 19 চালু' : 'SF 19 চালু করুন';
     }
+    const note = document.getElementById('engineEloNote');
+    if (note) note.textContent = (useStockfish && sfReady)
+      ? 'Stockfish 19 সক্রিয় — পুরো Elo রেঞ্জ (২০০–৩২০০) আসল শক্তিতে কাজ করছে।'
+      : 'নোট: বিল্ট-ইন ইঞ্জিনের আসল শক্তি সর্বোচ্চ প্রায় ১৭০০ Elo পর্যন্ত; তার বেশি Elo লেবেলের পূর্ণ শক্তি পেতে Stockfish 19 চালু করুন (প্রথম AI চালের আগে নিজে থেকে লোড হবে)।';
   }
 
   /* ======================== AUDIO SYNTHESIS ======================== */
@@ -2496,7 +2593,7 @@
   let materialHistory = [0]; // white - black material points (Q=9,R=5,B=3,N=3,P=1)
   let wdlHistory = [{ w: 36, d: 28, b: 36 }];
   let depthHistory = [];
-  let equalEloDrawRule = true;
+  let equalEloDrawRule = false;
   let forcedDrawReason = null;
   let gameRecorded = false;
   let scoreStats = { w: 0, d: 0, b: 0 };
@@ -2818,7 +2915,16 @@
         const p = state.board[sq];
         if (p) div.insertAdjacentHTML('beforeend', PIECE_SVGS[p]);
 
+        const PIECE_NAMES = { K: 'রাজা', Q: 'মন্ত্রী', R: 'নৌকা', B: 'হাতি', N: 'ঘোড়া', P: 'বোড়ে' };
+        div.tabIndex = 0;
+        div.setAttribute('role', 'button');
+        div.setAttribute('aria-label', sqName(sq) + (p
+          ? ', ' + (p[0] === 'w' ? 'সাদা ' : 'কালো ') + (PIECE_NAMES[p[1]] || p[1])
+          : ', খালি ঘর') + (sq === selectedSq ? ', নির্বাচিত' : '') + (legalTargets.has(sq) ? ', বৈধ চাল' : ''));
         div.addEventListener('click', () => onSquareClick(sq));
+        div.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSquareClick(sq); }
+        });
         grid.appendChild(div);
       }
     }
@@ -3378,6 +3484,7 @@
     const elo = state.turn === 'w' ? wElo : bElo;
 
     let result = null;
+    if (sfWanted && !sfReady) await ensureStockfish();
     if (useStockfish && sfReady) {
       const sfRes = await askStockfishMove(state, elo);
       if (sfRes && sfRes.uci && sfRes.uci.length >= 4) {
@@ -3473,6 +3580,15 @@
 
   function resetGame() {
     clearTimeout(aiTimer);
+    if (sfWorker && sfReady) {
+      if (sfPendingResolve) {
+        const pending = sfPendingResolve;
+        sfPendingResolve = null;
+        sfCancelledBestmoves++;
+        pending.cb(null);
+      }
+      try { sfWorker.postMessage('stop'); sfWorker.postMessage('ucinewgame'); } catch (e) {}
+    }
     isRunning = false;
     isThinking = false;
     forcedDrawReason = null;
@@ -3550,7 +3666,8 @@
   /* ======================== EVENT BINDINGS ======================== */
   document.querySelectorAll('.mode-tab').forEach(tab => {
     tab.addEventListener('click', () => {
-      document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.mode-tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+      tab.setAttribute('aria-selected', 'true');
       tab.classList.add('active');
       mode = tab.dataset.mode;
       resetGame();
@@ -3608,6 +3725,7 @@
   document.getElementById('btnHint').addEventListener('click', async () => {
     ensureAudio();
     if (getGameStatus(state).over || isThinking) return;
+    if (sfWanted && !sfReady) { showToast('Stockfish 19 লোড হচ্ছে...'); await ensureStockfish(); }
     if (useStockfish && sfReady) {
       showToast('Stockfish 19 বিশ্লেষণ করছে...');
       const sfRes = await askStockfishMove(state, 3200);
@@ -3647,10 +3765,29 @@
 
   document.getElementById('btnTheme').addEventListener('click', () => {
     themeIdx = (themeIdx + 1) % THEMES.length;
-    document.body.className = THEMES[themeIdx];
+    document.body.classList.remove(...THEMES.filter(Boolean));
+    if (THEMES[themeIdx]) document.body.classList.add(THEMES[themeIdx]);
     try { localStorage.setItem('royal_chess_theme', THEMES[themeIdx]); } catch (e) {}
     const names = ['পান্না সবুজ', 'ক্লাসিক কাঠ', 'রয়্যাল স্লেট'];
     showToast(`বোর্ড থিম: ${names[themeIdx]}`);
+  });
+
+  const btnDark = document.getElementById('btnDark');
+  function applyDarkMode(on) {
+    document.body.classList.toggle('dark-mode', on);
+    btnDark.setAttribute('aria-pressed', String(on));
+    btnDark.textContent = on ? '☀️ লাইট' : '🌙 ডার্ক';
+    btnDark.classList.toggle('active', on);
+  }
+  try {
+    const savedDark = localStorage.getItem('royal_chess_dark');
+    applyDarkMode(savedDark !== null ? savedDark === '1'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches);
+  } catch (e) {}
+  btnDark.addEventListener('click', () => {
+    const on = !document.body.classList.contains('dark-mode');
+    applyDarkMode(on);
+    try { localStorage.setItem('royal_chess_dark', on ? '1' : '0'); } catch (e) {}
   });
 
   document.getElementById('btnEqualElo').addEventListener('click', () => {
@@ -3710,14 +3847,14 @@
     const saved = localStorage.getItem('royal_chess_theme');
     if (saved && THEMES.includes(saved)) {
       themeIdx = THEMES.indexOf(saved);
-      document.body.className = saved;
+      if (saved) document.body.classList.add(saved);
     }
   } catch(e) {}
 
   // Init
   renderScoreboard();
   updateEloUI();
-  initLocalStockfish(true);
+  // Stockfish lazy-loads on first AI move/hint (saves 1.8 MB on page open)
   renderBoard();
   renderEvalAndChart(0);
   renderMoveList();
