@@ -847,6 +847,322 @@
 
   .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
+  .preset-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .elo-actions-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .equal-tag {
+    font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .equal-tag.is-draw {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+  }
+
+  .toggle-row {
+    margin-top: 9px;
+    background: var(--surface-alt);
+    border-radius: 10px;
+    padding: 7px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .toggle-row small {
+    display: block;
+    font-size: 0.67rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .switch-wrap {
+    position: relative;
+    display: inline-block;
+    width: 38px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  .switch-wrap input { opacity: 0; width: 0; height: 0; }
+
+  .switch-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: #cbd5e1;
+    border-radius: 999px;
+    transition: background 0.2s ease;
+  }
+
+  .switch-slider::before {
+    content: '';
+    position: absolute;
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+  }
+
+  .switch-wrap input:checked + .switch-slider { background: var(--accent); }
+  .switch-wrap input:checked + .switch-slider::before { transform: translateX(16px); }
+
+  /* Full-width Live Analytics & Charts Report */
+  .analytics-section {
+    max-width: 1320px;
+    margin: 20px auto 0;
+    padding: 0 16px;
+  }
+
+  .analytics-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .analytics-header h2 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .scoreboard-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .score-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+
+  .score-pill.w { color: var(--text); }
+  .score-pill.d { color: #92400e; background: #fffbeb; border-color: #fde68a; }
+  .score-pill.b { color: #0f172a; }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 11px 13px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+
+  .kpi-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .kpi-value {
+    font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+
+  .kpi-sub {
+    font-size: 0.67rem;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    min-width: 0;
+  }
+
+  .chart-card.wide {
+    grid-column: 1 / -1;
+  }
+
+  .chart-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .chart-head h3 {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .chart-meta {
+    font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chart-stage {
+    position: relative;
+    width: 100%;
+    background: var(--surface-alt);
+    border-radius: 11px;
+    padding: 8px;
+    border: 1px solid rgba(15, 23, 42, 0.05);
+  }
+
+  .chart-stage svg {
+    width: 100%;
+    display: block;
+    overflow: visible;
+  }
+
+  .chart-tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 7px;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+    opacity: 0;
+    transform: translate(-50%, -115%);
+    transition: opacity 0.12s ease;
+    z-index: 10;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chart-tooltip.visible { opacity: 1; }
+
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .legend-swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  .rings-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .ring-box {
+    background: var(--surface-alt);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ring-svg {
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+  }
+
+  .ring-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .ring-sub {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+  }
+
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+
   @media (max-width: 980px) {
     .container {
       grid-template-columns: 1fr;
@@ -856,15 +1172,19 @@
       width: 100%;
       margin: 0 auto;
     }
+    .analytics-section { max-width: 640px; }
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .charts-grid { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 520px) {
     .header-inner { padding: 10px 12px; }
-    .container { padding: 0 10px; gap: 14px; }
+    .container, .analytics-section { padding: 0 10px; gap: 14px; }
     .board-stage { grid-template-columns: 24px minmax(0, 1fr); gap: 6px; }
     .eval-label { font-size: 0.56rem; }
     .btn { padding: 7px 10px; font-size: 0.77rem; }
     .coord { font-size: 0.52rem; }
+    .rings-row { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -955,6 +1275,7 @@
       <button class="btn" id="btnStep">⏭ পরের চাল</button>
       <button class="btn" id="btnUndo">↩ আগের চাল</button>
       <button class="btn" id="btnHint">💡 সেরা চাল</button>
+      <button class="btn" id="btnDraw" title="ম্যাচটি ড্র (½-½) ঘোষণা করুন">½-½ ড্র</button>
       <button class="btn" id="btnFlip">⇅ ঘোরান</button>
       <button class="btn btn-danger" id="btnReset">↻ নতুন গেম</button>
     </div>
@@ -966,7 +1287,10 @@
     <div class="card">
       <div class="card-title">
         <span>⚔️ ইলো (Elo) ও ইঞ্জিন সেটিংস</span>
-        <span id="winDiffTag" style="font-family:Inter,sans-serif;font-size:0.72rem;color:var(--accent);font-weight:700;">-600 Δ</span>
+        <div class="elo-actions-inline">
+          <button class="preset-btn" id="btnEqualElo" title="উভয় পক্ষের ইলো সমান করুন (ড্র টেস্ট)">= সমান</button>
+          <span id="winDiffTag" class="equal-tag">-600 Δ</span>
+        </div>
       </div>
 
       <!-- White Elo -->
@@ -1025,6 +1349,17 @@
       <div class="engine-status">
         <span><span class="dot" id="engineDot"></span><span id="engineStatusText">বিল্ট-ইন দ্রুত ইঞ্জিন (চালু)</span></span>
         <button class="preset-btn" id="btnToggleSF" title="লোকাল Stockfish 19 WASM ইঞ্জিন চালু/বন্ধ করুন">SF 19 চালু</button>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <span>সমান ইলো = ড্র নিয়ম</span>
+          <small>দুইজনের Elo সমান হলে জিরো-নয়েজ সমশক্তি ও সমতায় ড্র</small>
+        </div>
+        <label class="switch-wrap" title="সমান ইলোতে ড্র নিয়ম চালু/বন্ধ">
+          <input type="checkbox" id="equalEloDrawToggle" checked />
+          <span class="switch-slider"></span>
+        </label>
       </div>
     </div>
 
@@ -1095,6 +1430,151 @@
     </div>
   </aside>
 </main>
+
+<!-- FULL-WIDTH LIVE ANALYTICS & REPORT DASHBOARD -->
+<section class="analytics-section" aria-label="লাইভ অ্যানালিটিক্স ও গ্রাফ রিপোর্ট">
+  <div class="analytics-header">
+    <h2>📈 লাইভ অ্যানালিটিক্স ও ইলো রিপোর্ট</h2>
+    <div class="scoreboard-strip">
+      <span class="score-pill">মোট ম্যাচ: <strong id="scoreTotal">0</strong></span>
+      <span class="score-pill w">♔ সাদা: <strong id="scoreW">0</strong></span>
+      <span class="score-pill d">½-½ ড্র: <strong id="scoreD">0</strong></span>
+      <span class="score-pill b">♚ কালো: <strong id="scoreB">0</strong></span>
+      <button class="preset-btn" id="btnResetScore" title="ম্যাচ স্কোরবোর্ড রিসেট করুন">রিসেট</button>
+    </div>
+  </div>
+
+  <!-- Real-time KPI Strip -->
+  <div class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-label">মোট চাল</div>
+      <div class="kpi-value" id="kpiMoves">0</div>
+      <div class="kpi-sub" id="kpiPhase">শুরু (Opening)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">ইলো প্রত্যাশিত স্কোর</div>
+      <div class="kpi-value" id="kpiExpected">15% / 85%</div>
+      <div class="kpi-sub" id="kpiExpectedSub">Δ -600</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">গড় গভীরতা (Avg Depth)</div>
+      <div class="kpi-value" id="kpiAvgDepth">—</div>
+      <div class="kpi-sub">ইঞ্জিন অনুসন্ধান</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">সাদা ACPL (গড় লস)</div>
+      <div class="kpi-value" id="kpiAcplW">—</div>
+      <div class="kpi-sub">কম = বেশি নির্ভুল</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">কালো ACPL (গড় লস)</div>
+      <div class="kpi-value" id="kpiAcplB">—</div>
+      <div class="kpi-sub">কম = বেশি নির্ভুল</div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <!-- 1. Detailed Interactive Evaluation Graph -->
+    <div class="chart-card wide">
+      <div class="chart-head">
+        <h3>ইভ্যালুয়েশন ও অ্যাডভান্টেজ টাইমলাইন (পয়েন্ট অনুযায়ী)</h3>
+        <span class="chart-meta" id="evalReportMeta">বর্তমান: 0.00 • ০ চাল</span>
+      </div>
+      <div class="chart-stage" id="evalReportStage">
+        <svg id="evalReportChart" viewBox="0 0 820 190" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="chart-tooltip" id="evalTooltip"></div>
+      </div>
+      <div class="legend-row">
+        <span class="legend-item"><span class="legend-swatch" style="background:#0f766e;"></span>সাদা এগিয়ে (+Eval)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#334155;"></span>কালো এগিয়ে (-Eval)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#94a3b8;"></span>সমতা (0.00 / ড্র জোন)</span>
+      </div>
+    </div>
+
+    <!-- 2. Win / Draw / Loss Probability Timeline -->
+    <div class="chart-card">
+      <div class="chart-head">
+        <h3>জয় / ড্র / পরাজয় (WDL) টাইমলাইন</h3>
+        <span class="chart-meta" id="wdlMeta">50% / 28% / 22%</span>
+      </div>
+      <div class="chart-stage">
+        <svg id="wdlChart" viewBox="0 0 420 165" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div class="legend-row">
+        <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>সাদা জয়</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#94a3b8;"></span>ড্র</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#1e293b;"></span>কালো জয়</span>
+      </div>
+    </div>
+
+    <!-- 3. Real-Time Elo Logistic Expected Score Curve -->
+    <div class="chart-card">
+      <div class="chart-head">
+        <h3>ইলো পার্থক্য বনাম জয়ের সম্ভাবনা (রিয়েল-টাইম)</h3>
+        <span class="chart-meta" id="eloCurveMeta">Δ -600 • E(W) 3%</span>
+      </div>
+      <div class="chart-stage">
+        <svg id="eloCurveChart" viewBox="0 0 420 165" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div class="legend-row">
+        <span class="legend-item"><span class="legend-swatch" style="background:#0f766e;"></span>সাদা প্রত্যাশিত স্কোর</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;"></span>ড্র জোন (Δ = 0 সমশক্তি)</span>
+      </div>
+    </div>
+
+    <!-- 4. Move Quality Breakdown Bar Chart -->
+    <div class="chart-card">
+      <div class="chart-head">
+        <h3>চালের মান তুলনা (সাদা বনাম কালো)</h3>
+        <span class="chart-meta" id="qualityMeta">সেরা, ভালো, অশুদ্ধ, ভুল, ব্লান্ডার</span>
+      </div>
+      <div class="chart-stage">
+        <svg id="qualityChart" viewBox="0 0 420 165" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div class="legend-row">
+        <span class="legend-item"><span class="legend-swatch" style="background:#0f766e;"></span>সাদা</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#334155;"></span>কালো</span>
+      </div>
+    </div>
+
+    <!-- 5. Material Balance + Accuracy Rings -->
+    <div class="chart-card">
+      <div class="chart-head">
+        <h3>ম্যাটেরিয়াল ব্যালেন্স ও অ্যাকুরেসি</h3>
+        <span class="chart-meta" id="materialMeta">সমতা (0)</span>
+      </div>
+      <div class="rings-row" style="margin-bottom:10px;">
+        <div class="ring-box">
+          <svg class="ring-svg" viewBox="0 0 64 64" id="ringWhite">
+            <circle cx="32" cy="32" r="25" fill="none" stroke="#dbeafe" stroke-width="7"></circle>
+            <circle cx="32" cy="32" r="25" fill="none" stroke="#0f766e" stroke-width="7" stroke-linecap="round"
+              stroke-dasharray="157.08" stroke-dashoffset="157.08" transform="rotate(-90 32 32)" id="ringWhiteArc"></circle>
+            <text x="32" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="#111827" font-family="Inter, sans-serif" id="ringWhiteText">—</text>
+          </svg>
+          <div>
+            <div class="ring-label">♔ সাদা অ্যাকুরেসি</div>
+            <div class="ring-sub" id="ringWhiteSub">কোনো চাল হয়নি</div>
+          </div>
+        </div>
+        <div class="ring-box">
+          <svg class="ring-svg" viewBox="0 0 64 64" id="ringBlack">
+            <circle cx="32" cy="32" r="25" fill="none" stroke="#e2e8f0" stroke-width="7"></circle>
+            <circle cx="32" cy="32" r="25" fill="none" stroke="#1e293b" stroke-width="7" stroke-linecap="round"
+              stroke-dasharray="157.08" stroke-dashoffset="157.08" transform="rotate(-90 32 32)" id="ringBlackArc"></circle>
+            <text x="32" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="#111827" font-family="Inter, sans-serif" id="ringBlackText">—</text>
+          </svg>
+          <div>
+            <div class="ring-label">♚ কালো অ্যাকুরেসি</div>
+            <div class="ring-sub" id="ringBlackSub">কোনো চাল হয়নি</div>
+          </div>
+        </div>
+      </div>
+      <div class="chart-stage">
+        <svg id="materialChart" viewBox="0 0 420 90" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- Pawn Promotion Modal -->
 <div class="modal-backdrop" id="promoModal">
@@ -1582,6 +2062,9 @@
   }
 
   function getGameStatus(s) {
+    if (typeof forcedDrawReason !== 'undefined' && forcedDrawReason) {
+      return { over: true, winner: 'draw', reason: forcedDrawReason };
+    }
     const legal = generateLegalMoves(s);
     const inChk = isInCheck(s.board, s.turn);
     if (legal.length === 0) {
@@ -1741,8 +2224,9 @@
     scored.sort((a, b) => b.score - a.score);
     const bestEntry = scored[0];
     let chosen = bestEntry;
+    const isSymmetricEqual = (typeof equalEloDrawRule !== 'undefined' && equalEloDrawRule && typeof mode !== 'undefined' && mode === 'aivai' && wElo === bElo);
 
-    if (params.noise > 0) {
+    if (!isSymmetricEqual && params.noise > 0) {
       if (Math.random() < params.blunder && scored.length > 2) {
         const pool = Math.min(scored.length, Math.max(3, Math.floor(params.noise / 40)));
         chosen = scored[1 + Math.floor(Math.random() * (pool - 1))];
@@ -2007,8 +2491,21 @@
   let legalForSelected = [];
   let lastMove = null;
   let hintArrow = null;
-  let moveHistory = []; // { san, from, to, color, prevState, evalCP, quality, drop }
+  let moveHistory = []; // { san, from, to, color, prevState, evalCP, quality, drop, depth, materialDiff, wdl }
   let evalHistory = [0]; // white centipawns
+  let materialHistory = [0]; // white - black material points (Q=9,R=5,B=3,N=3,P=1)
+  let wdlHistory = [{ w: 36, d: 28, b: 36 }];
+  let depthHistory = [];
+  let equalEloDrawRule = true;
+  let forcedDrawReason = null;
+  let gameRecorded = false;
+  let scoreStats = { w: 0, d: 0, b: 0 };
+  try {
+    const savedScore = JSON.parse(localStorage.getItem('royal_chess_score_v1') || 'null');
+    if (savedScore && typeof savedScore.w === 'number') {
+      scoreStats = { w: savedScore.w || 0, d: savedScore.d || 0, b: savedScore.b || 0 };
+    }
+  } catch (e) {}
   let themeIdx = 0;
   const THEMES = ['', 'theme-wood', 'theme-slate'];
 
@@ -2030,13 +2527,66 @@
     return cp > 0 ? '+' + val : val;
   }
 
+  function eloToExpectedScore(w, b) {
+    return 1 / (1 + Math.pow(10, (b - w) / 400));
+  }
+
+  function eloToExpectedWDL(w, b) {
+    const diff = Math.abs(w - b);
+    const eW = eloToExpectedScore(w, b);
+    // Symmetric draw peak at equal Elo (Δ = 0 -> exact 50/50 score & peak draw!)
+    if (diff === 0) {
+      return { w: 26, d: 48, b: 26, eW: 0.5, eB: 0.5, isEqual: true };
+    }
+    const drawFactor = Math.exp(-diff / 280);
+    const d = Math.max(4, Math.round(drawFactor * 44));
+    const rem = 100 - d;
+    const wp = Math.round(eW * rem);
+    const bp = Math.max(0, 100 - wp - d);
+    return { w: wp, d, b: bp, eW, eB: 1 - eW, isEqual: false };
+  }
+
+  function computeMaterialDiff(board) {
+    const vals = { P: 1, N: 3, B: 3, R: 5, Q: 9, K: 0 };
+    let diff = 0;
+    for (let i = 0; i < 64; i++) {
+      const p = board[i];
+      if (!p) continue;
+      diff += (p[0] === 'w' ? 1 : -1) * (vals[p[1]] || 0);
+    }
+    return diff;
+  }
+
+  function saveScoreboard() {
+    try { localStorage.setItem('royal_chess_score_v1', JSON.stringify(scoreStats)); } catch (e) {}
+  }
+
+  function renderScoreboard() {
+    const total = scoreStats.w + scoreStats.d + scoreStats.b;
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setTxt('scoreTotal', total);
+    setTxt('scoreW', scoreStats.w);
+    setTxt('scoreD', scoreStats.d);
+    setTxt('scoreB', scoreStats.b);
+  }
+
+  function recordGameResult(winner) {
+    if (gameRecorded) return;
+    gameRecorded = true;
+    if (winner === 'w') scoreStats.w++;
+    else if (winner === 'b') scoreStats.b++;
+    else scoreStats.d++;
+    saveScoreboard();
+    renderScoreboard();
+  }
+
   function cpToWinProb(cp) {
     if (cp >= 90000) return { w: 100, d: 0, b: 0 };
     if (cp <= -90000) return { w: 0, d: 0, b: 100 };
     const winW = 1 / (1 + Math.pow(10, -cp / 400));
-    // Slight draw estimate near equal positions
-    const closeness = Math.exp(-Math.abs(cp) / 180);
-    const draw = Math.round(closeness * 28);
+    const closeness = Math.exp(-Math.abs(cp) / 200);
+    const drawBase = (equalEloDrawRule && wElo === bElo && Math.abs(cp) <= 60) ? 46 : 32;
+    const draw = Math.round(closeness * drawBase);
     const rem = 100 - draw;
     const wPct = Math.round(winW * rem);
     const bPct = Math.max(0, 100 - wPct - draw);
@@ -2051,13 +2601,120 @@
     return { label: 'ব্লান্ডার', cls: 'q-blun', acc: 12 };
   }
 
+  function updatePresetActiveState() {
+    document.querySelectorAll('.preset-row').forEach(row => {
+      const target = row.dataset.target;
+      const cur = target === 'w' ? wElo : bElo;
+      row.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.elo, 10) === cur);
+      });
+    });
+  }
+
+  function renderEloCurveChart() {
+    const svg = document.getElementById('eloCurveChart');
+    if (!svg) return;
+    const W = 420, H = 165, padL = 36, padR = 14, padT = 18, padB = 26;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const minD = -1200, maxD = 1200;
+    const xOf = (d) => padL + ((Math.max(minD, Math.min(maxD, d)) - minD) / (maxD - minD)) * plotW;
+    const yOf = (p) => padT + (1 - p) * plotH;
+
+    let pathD = '';
+    for (let d = minD; d <= maxD; d += 40) {
+      const p = 1 / (1 + Math.pow(10, -d / 400));
+      pathD += (d === minD ? 'M' : ' L') + `${xOf(d).toFixed(1)},${yOf(p).toFixed(1)}`;
+    }
+    const diff = wElo - bElo;
+    const curE = eloToExpectedScore(wElo, bElo);
+    const mx = xOf(diff), my = yOf(curE);
+    const isEq = diff === 0;
+    const zeroX = xOf(0);
+    const drawBandW = xOf(100) - xOf(-100);
+
+    const gridYs = [0, 0.25, 0.5, 0.75, 1];
+    let grid = gridYs.map(v => {
+      const y = yOf(v).toFixed(1);
+      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#cbd5e1" stroke-dasharray="${v === 0.5 ? '4 3' : '2 4'}" stroke-width="${v === 0.5 ? 1.2 : 0.8}"/>
+        <text x="${padL - 5}" y="${Number(y) + 3}" text-anchor="end" font-size="9" fill="#64748b" font-family="Inter, sans-serif">${Math.round(v * 100)}%</text>`;
+    }).join('');
+
+    const xTicks = [-1200, -600, 0, 600, 1200].map(d =>
+      `<text x="${xOf(d).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9" fill="${d === 0 ? '#92400e' : '#64748b'}" font-weight="${d === 0 ? 700 : 500}" font-family="Inter, sans-serif">${d > 0 ? '+' + d : d}</text>`
+    ).join('');
+
+    svg.innerHTML = `
+      <rect x="${(zeroX - drawBandW / 2).toFixed(1)}" y="${padT}" width="${drawBandW.toFixed(1)}" height="${plotH}" fill="rgba(245,158,11,0.13)" rx="4"/>
+      ${grid}
+      ${xTicks}
+      <path d="${pathD} L${xOf(maxD).toFixed(1)},${yOf(0).toFixed(1)} L${xOf(minD).toFixed(1)},${yOf(0).toFixed(1)} Z" fill="rgba(15,118,110,0.12)"/>
+      <path d="${pathD}" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="${mx.toFixed(1)}" y1="${padT}" x2="${mx.toFixed(1)}" y2="${padT + plotH}" stroke="${isEq ? '#d97706' : '#0f766e'}" stroke-dasharray="3 3" stroke-width="1.2"/>
+      <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="6" fill="${isEq ? '#f59e0b' : '#0f766e'}" stroke="#ffffff" stroke-width="2"/>
+      <text x="${Math.min(W - padR - 4, Math.max(padL + 4, mx)).toFixed(1)}" y="${Math.max(padT + 10, my - 10).toFixed(1)}" text-anchor="${diff > 650 ? 'end' : (diff < -650 ? 'start' : 'middle')}" font-size="9.5" font-weight="800" fill="${isEq ? '#92400e' : '#0f766e'}" font-family="Inter, Noto Sans Bengali, sans-serif">${isEq ? '50% সমতা (ড্র)' : 'W ' + Math.round(curE * 100) + '%'}</text>
+    `;
+
+    const meta = document.getElementById('eloCurveMeta');
+    if (meta) {
+      meta.textContent = isEq
+        ? 'Δ 0 • সমশক্তি (ড্র প্রত্যাশিত ½-½)'
+        : `Δ ${diff > 0 ? '+' + diff : diff} • E(W) ${Math.round(curE * 100)}%`;
+    }
+  }
+
   function updateEloUI() {
     document.getElementById('wEloVal').textContent = wElo;
     document.getElementById('bEloVal').textContent = bElo;
     document.getElementById('wTier').textContent = `(${getEloTier(wElo)})`;
     document.getElementById('bTier').textContent = `(${getEloTier(bElo)})`;
     const diff = wElo - bElo;
-    document.getElementById('winDiffTag').textContent = (diff >= 0 ? '+' : '') + diff + ' Δ';
+    const tag = document.getElementById('winDiffTag');
+    if (diff === 0) {
+      tag.textContent = '= 0 Δ • ড্র জোন';
+      tag.classList.add('is-draw');
+    } else {
+      tag.textContent = (diff > 0 ? '+' : '') + diff + ' Δ';
+      tag.classList.remove('is-draw');
+    }
+
+    const eqBtn = document.getElementById('btnEqualElo');
+    if (eqBtn) eqBtn.classList.toggle('active', diff === 0);
+
+    updatePresetActiveState();
+
+    // Update KPI expected score & live Elo logistic curve
+    const exp = eloToExpectedWDL(wElo, bElo);
+    const kpiExp = document.getElementById('kpiExpected');
+    const kpiExpSub = document.getElementById('kpiExpectedSub');
+    if (kpiExp) {
+      kpiExp.textContent = exp.isEqual ? '50% / 50% (ড্র)' : `${Math.round(exp.eW * 100)}% / ${Math.round(exp.eB * 100)}%`;
+    }
+    if (kpiExpSub) {
+      kpiExpSub.textContent = exp.isEqual ? 'সমান শক্তি (½-½ প্রত্যাশিত)' : `Δ ${diff > 0 ? '+' + diff : diff} • ড্র ~${exp.d}%`;
+    }
+
+    // Pre-game: reflect Elo expectation immediately on the probability bar when no moves yet
+    if (moveHistory.length === 0) {
+      document.getElementById('probW').textContent = exp.w + '%';
+      document.getElementById('probD').textContent = exp.d + '%';
+      document.getElementById('probB').textContent = exp.b + '%';
+      document.getElementById('barW').style.width = exp.w + '%';
+      document.getElementById('barD').style.width = exp.d + '%';
+      document.getElementById('barB').style.width = exp.b + '%';
+      const wdlMeta = document.getElementById('wdlMeta');
+      if (wdlMeta) wdlMeta.textContent = `${exp.w}% / ${exp.d}% / ${exp.b}%`;
+      wdlHistory = [{ w: exp.w, d: exp.d, b: exp.b }];
+      const commentEl = document.getElementById('analysisComment');
+      if (commentEl) {
+        commentEl.textContent = exp.isEqual
+          ? `উভয় খেলোয়াড়ের Elo সমান (${wElo}) — ${equalEloDrawRule ? 'জিরো-নয়েজ সমশক্তি ও ড্র নিয়ম চালু আছে।' : 'সমানে সমান লড়াই প্রত্যাশিত।'}`
+          : `${diff > 0 ? 'সাদা' : 'কালো'} +${Math.abs(diff)} ইলো এগিয়ে আছে — প্রত্যাশিত স্কোর: সাদা ${Math.round(exp.eW * 100)}%, কালো ${Math.round(exp.eB * 100)}%।`;
+      }
+      if (typeof renderWdlChart === 'function') renderWdlChart();
+    }
+
+    renderEloCurveChart();
 
     const topIsBlack = !flipped;
     const topNameEl = document.getElementById('topName');
@@ -2209,7 +2866,8 @@
     document.getElementById('evalTopText').textContent = latestCP < 0 ? label.replace('-', '') : '';
     document.getElementById('evalBottomText').textContent = latestCP >= 0 ? label : '';
 
-    const prob = cpToWinProb(latestCP);
+    // When no moves yet, keep Elo expectation on the probability bar
+    const prob = moveHistory.length === 0 ? eloToExpectedWDL(wElo, bElo) : cpToWinProb(latestCP);
     document.getElementById('probW').textContent = prob.w + '%';
     document.getElementById('probD').textContent = prob.d + '%';
     document.getElementById('probB').textContent = prob.b + '%';
@@ -2217,30 +2875,304 @@
     document.getElementById('barD').style.width = prob.d + '%';
     document.getElementById('barB').style.width = prob.b + '%';
 
-    // Chart SVG
+    // Mini sidebar chart SVG
     const svg = document.getElementById('evalChart');
     const W = 340, H = 92, mid = H / 2;
     const pts = evalHistory;
     if (pts.length < 2) {
       svg.innerHTML = `<line x1="0" y1="${mid}" x2="${W}" y2="${mid}" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1.2"/>
         <text x="${W/2}" y="${mid-8}" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="Noto Sans Bengali, sans-serif">ইভ্যালুয়েশন গ্রাফ</text>`;
+    } else {
+      const maxScale = 700;
+      const stepX = W / Math.max(1, pts.length - 1);
+      let pathD = '';
+      for (let i = 0; i < pts.length; i++) {
+        const c = Math.max(-maxScale, Math.min(maxScale, pts[i]));
+        const x = (i * stepX).toFixed(1);
+        const y = (mid - (c / maxScale) * (mid - 6)).toFixed(1);
+        pathD += (i === 0 ? `M${x},${y}` : ` L${x},${y}`);
+      }
+      const areaD = `${pathD} L${W},${mid} L0,${mid} Z`;
+      const lastC = Math.max(-maxScale, Math.min(maxScale, pts[pts.length - 1]));
+      const lastY = (mid - (lastC / maxScale) * (mid - 6)).toFixed(1);
+      svg.innerHTML = `
+        <line x1="0" y1="${mid}" x2="${W}" y2="${mid}" stroke="#cbd5e1" stroke-dasharray="4 3" stroke-width="1"/>
+        <path d="${areaD}" fill="rgba(15,118,110,0.16)" />
+        <path d="${pathD}" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="${W}" cy="${lastY}" r="3.2" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>
+      `;
+    }
+
+    renderEvalReportChart(latestCP);
+    renderWdlChart();
+    renderQualityChart();
+    renderMaterialAndRings();
+    updateKpiStrip();
+  }
+
+  function renderEvalReportChart(latestCP) {
+    const svg = document.getElementById('evalReportChart');
+    const meta = document.getElementById('evalReportMeta');
+    const tooltip = document.getElementById('evalTooltip');
+    if (!svg) return;
+    if (meta) meta.textContent = `বর্তমান: ${formatEval(latestCP)} • ${moveHistory.length} চাল`;
+
+    const W = 820, H = 190, padL = 42, padR = 16, padT = 16, padB = 26;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const mid = padT + plotH / 2;
+    const maxScale = 700;
+    const pts = evalHistory;
+
+    const gridVals = [600, 300, 0, -300, -600];
+    const grid = gridVals.map(v => {
+      const y = (mid - (v / maxScale) * (plotH / 2 - 4)).toFixed(1);
+      const lbl = v === 0 ? '0.0' : (v > 0 ? `+${v/100}` : `${v/100}`);
+      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${v === 0 ? '#64748b' : '#cbd5e1'}" stroke-dasharray="${v === 0 ? '5 4' : '2 4'}" stroke-width="${v === 0 ? 1.2 : 0.8}"/>
+        <text x="${padL - 7}" y="${Number(y) + 3}" text-anchor="end" font-size="9.5" fill="#64748b" font-family="Inter, sans-serif">${lbl}</text>`;
+    }).join('');
+
+    if (pts.length < 2) {
+      svg.innerHTML = `${grid}
+        <text x="${padL + plotW / 2}" y="${mid - 10}" text-anchor="middle" fill="#64748b" font-size="12" font-family="Noto Sans Bengali, sans-serif">ফাইট শুরু হলে রিয়েল-টাইম ইভ্যালুয়েশন গ্রাফ এখানে দেখা যাবে</text>`;
       return;
     }
-    const maxScale = 700;
-    const stepX = W / Math.max(1, pts.length - 1);
-    let pathD = '';
+
+    const stepX = plotW / Math.max(1, pts.length - 1);
+    const xOf = (i) => padL + i * stepX;
+    const yOf = (cp) => {
+      const c = Math.max(-maxScale, Math.min(maxScale, cp));
+      return mid - (c / maxScale) * (plotH / 2 - 4);
+    };
+
+    let lineD = '';
     for (let i = 0; i < pts.length; i++) {
-      const c = Math.max(-maxScale, Math.min(maxScale, pts[i]));
-      const x = (i * stepX).toFixed(1);
-      const y = (mid - (c / maxScale) * (mid - 6)).toFixed(1);
-      pathD += (i === 0 ? `M${x},${y}` : ` L${x},${y}`);
+      lineD += (i === 0 ? 'M' : ' L') + `${xOf(i).toFixed(1)},${yOf(pts[i]).toFixed(1)}`;
     }
-    const areaD = `${pathD} L${W},${mid} L0,${mid} Z`;
+    const areaD = `${lineD} L${xOf(pts.length - 1).toFixed(1)},${mid.toFixed(1)} L${padL},${mid.toFixed(1)} Z`;
+
+    const lastIdx = pts.length - 1;
+    const lx = xOf(lastIdx).toFixed(1);
+    const ly = yOf(pts[lastIdx]).toFixed(1);
+
+    // Move index ticks
+    const tickCount = Math.min(8, lastIdx);
+    let ticks = '';
+    for (let t = 0; t <= tickCount; t++) {
+      const idx = Math.round((t / tickCount) * lastIdx);
+      ticks += `<text x="${xOf(idx).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="9.5" fill="#64748b" font-family="Inter, sans-serif">${idx}</text>`;
+    }
+
+    // Hover dots for tooltip
+    const hitStep = Math.max(1, Math.floor(pts.length / 45));
+    let dots = '';
+    for (let i = 0; i < pts.length; i += hitStep) {
+      dots += `<circle class="eval-pt" data-idx="${i}" cx="${xOf(i).toFixed(1)}" cy="${yOf(pts[i]).toFixed(1)}" r="7" fill="transparent" style="cursor:pointer;"/>`;
+    }
+    if (lastIdx % hitStep !== 0) {
+      dots += `<circle class="eval-pt" data-idx="${lastIdx}" cx="${lx}" cy="${ly}" r="7" fill="transparent" style="cursor:pointer;"/>`;
+    }
+
     svg.innerHTML = `
-      <line x1="0" y1="${mid}" x2="${W}" y2="${mid}" stroke="#cbd5e1" stroke-dasharray="4 3" stroke-width="1"/>
-      <path d="${areaD}" fill="rgba(15,118,110,0.16)" />
-      <path d="${pathD}" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <defs>
+        <clipPath id="clipAbove"><rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH / 2}"/></clipPath>
+        <clipPath id="clipBelow"><rect x="${padL}" y="${mid}" width="${plotW}" height="${plotH / 2}"/></clipPath>
+      </defs>
+      ${grid}
+      ${ticks}
+      <path d="${areaD}" fill="rgba(15,118,110,0.22)" clip-path="url(#clipAbove)"/>
+      <path d="${areaD}" fill="rgba(30,41,59,0.20)" clip-path="url(#clipBelow)"/>
+      <path d="${lineD}" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="${lx}" cy="${ly}" r="4.5" fill="${pts[lastIdx] >= 0 ? '#0f766e' : '#334155'}" stroke="#fff" stroke-width="2"/>
+      ${dots}
     `;
+
+    // Bind tooltip hover
+    if (tooltip) {
+      const stage = document.getElementById('evalReportStage');
+      svg.querySelectorAll('.eval-pt').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          const i = parseInt(el.dataset.idx, 10);
+          const mv = i > 0 ? moveHistory[i - 1] : null;
+          const sanTxt = mv ? `${Math.ceil(i / 2)}.${mv.color === 'b' ? '..' : ''} ${mv.san} • ` : 'শুরু • ';
+          const qTxt = mv && mv.quality ? ` (${mv.quality.label})` : '';
+          tooltip.textContent = `${sanTxt}Eval ${formatEval(pts[i])}${qTxt}`;
+          const sr = stage.getBoundingClientRect();
+          const er = el.getBoundingClientRect();
+          tooltip.style.left = Math.max(55, Math.min(sr.width - 55, er.left - sr.left + er.width / 2)) + 'px';
+          tooltip.style.top = (er.top - sr.top) + 'px';
+          tooltip.classList.add('visible');
+        });
+        el.addEventListener('mouseleave', () => tooltip.classList.remove('visible'));
+      });
+    }
+  }
+
+  function renderWdlChart() {
+    const svg = document.getElementById('wdlChart');
+    const meta = document.getElementById('wdlMeta');
+    if (!svg) return;
+    const data = wdlHistory.length ? wdlHistory : [{ w: 26, d: 48, b: 26 }];
+    const last = data[data.length - 1];
+    if (meta) meta.textContent = `W ${last.w}% / D ${last.d}% / B ${last.b}%`;
+
+    const W = 420, H = 165, padL = 34, padR = 12, padT = 12, padB = 22;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    if (data.length < 2) {
+      const wH = (last.w / 100) * plotH;
+      const dH = (last.d / 100) * plotH;
+      const bH = plotH - wH - dH;
+      svg.innerHTML = `
+        <rect x="${padL}" y="${padT}" width="${plotW}" height="${bH.toFixed(1)}" fill="#1e293b" rx="4"/>
+        <rect x="${padL}" y="${(padT + bH).toFixed(1)}" width="${plotW}" height="${dH.toFixed(1)}" fill="#94a3b8"/>
+        <rect x="${padL}" y="${(padT + bH + dH).toFixed(1)}" width="${plotW}" height="${wH.toFixed(1)}" fill="#10b981" rx="4"/>
+        <text x="${padL + plotW/2}" y="${padT + plotH/2 + 4}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="Inter, Noto Sans Bengali, sans-serif">W ${last.w}% • ড্র ${last.d}% • B ${last.b}%</text>
+      `;
+      return;
+    }
+
+    const stepX = plotW / Math.max(1, data.length - 1);
+    const xOf = (i) => padL + i * stepX;
+    const yOf = (pct) => padT + (1 - pct / 100) * plotH;
+
+    let wTop = '', dTop = '';
+    for (let i = 0; i < data.length; i++) {
+      wTop += (i === 0 ? 'M' : ' L') + `${xOf(i).toFixed(1)},${yOf(data[i].w).toFixed(1)}`;
+      dTop += (i === 0 ? 'M' : ' L') + `${xOf(i).toFixed(1)},${yOf(data[i].w + data[i].d).toFixed(1)}`;
+    }
+    const lastX = xOf(data.length - 1).toFixed(1);
+    const wArea = `${wTop} L${lastX},${yOf(0).toFixed(1)} L${padL},${yOf(0).toFixed(1)} Z`;
+    let dArea = dTop;
+    for (let i = data.length - 1; i >= 0; i--) {
+      dArea += ` L${xOf(i).toFixed(1)},${yOf(data[i].w).toFixed(1)}`;
+    }
+    dArea += ' Z';
+
+    svg.innerHTML = `
+      <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#1e293b" rx="4"/>
+      <path d="${dArea}" fill="#94a3b8"/>
+      <path d="${wArea}" fill="#10b981"/>
+      <line x1="${padL}" y1="${yOf(50).toFixed(1)}" x2="${W - padR}" y2="${yOf(50).toFixed(1)}" stroke="rgba(255,255,255,0.45)" stroke-dasharray="4 3" stroke-width="1"/>
+      <text x="${padL - 5}" y="${padT + 8}" text-anchor="end" font-size="8.5" fill="#64748b" font-family="Inter, sans-serif">100%</text>
+      <text x="${padL - 5}" y="${yOf(50) + 3}" text-anchor="end" font-size="8.5" fill="#64748b" font-family="Inter, sans-serif">50%</text>
+      <text x="${padL - 5}" y="${padT + plotH}" text-anchor="end" font-size="8.5" fill="#64748b" font-family="Inter, sans-serif">0%</text>
+    `;
+  }
+
+  function renderQualityChart() {
+    const svg = document.getElementById('qualityChart');
+    if (!svg) return;
+    const cats = [
+      { label: 'সেরা', key: 'সেরা', colW: '#0f766e', colB: '#10b981' },
+      { label: 'ভালো', key: 'ভালো', colW: '#0284c7', colB: '#38bdf8' },
+      { label: 'অশুদ্ধ', key: 'অশুদ্ধ', colW: '#d97706', colB: '#fbbf24' },
+      { label: 'ভুল', key: 'ভুল', colW: '#ea580c', colB: '#fb923c' },
+      { label: 'ব্লান্ডার', key: 'ব্লান্ডার', colW: '#dc2626', colB: '#f87171' }
+    ];
+    const countsW = cats.map(c => moveHistory.filter(m => m.color === 'w' && m.quality && m.quality.label === c.key).length);
+    const countsB = cats.map(c => moveHistory.filter(m => m.color === 'b' && m.quality && m.quality.label === c.key).length);
+    const maxVal = Math.max(1, ...countsW, ...countsB);
+
+    const W = 420, H = 165, padL = 28, padR = 14, padT = 18, padB = 30;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const groupW = plotW / cats.length;
+    const barW = Math.min(20, groupW * 0.30);
+
+    let bars = `<line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#cbd5e1" stroke-width="1"/>`;
+    cats.forEach((c, idx) => {
+      const cx = padL + idx * groupW + groupW / 2;
+      const hW = (countsW[idx] / maxVal) * plotH;
+      const hB = (countsB[idx] / maxVal) * plotH;
+      const yW = padT + plotH - hW;
+      const yB = padT + plotH - hB;
+      bars += `
+        <rect x="${(cx - barW - 2).toFixed(1)}" y="${yW.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(2, hW).toFixed(1)}" fill="#0f766e" rx="3"/>
+        <rect x="${(cx + 2).toFixed(1)}" y="${yB.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(2, hB).toFixed(1)}" fill="#334155" rx="3"/>
+        <text x="${(cx - barW/2 - 2).toFixed(1)}" y="${(yW - 4).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f766e" font-family="Inter, sans-serif">${countsW[idx]}</text>
+        <text x="${(cx + barW/2 + 2).toFixed(1)}" y="${(yB - 4).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155" font-family="Inter, sans-serif">${countsB[idx]}</text>
+        <text x="${cx.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#475569" font-family="Noto Sans Bengali, sans-serif">${c.label}</text>
+      `;
+    });
+    svg.innerHTML = bars;
+  }
+
+  function renderMaterialAndRings() {
+    const circ = 2 * Math.PI * 25; // 157.08
+    const wMoves = moveHistory.filter(m => m.color === 'w' && m.quality);
+    const bMoves = moveHistory.filter(m => m.color === 'b' && m.quality);
+    const wAcc = wMoves.length ? Math.round(wMoves.reduce((a, b) => a + b.quality.acc, 0) / wMoves.length) : null;
+    const bAcc = bMoves.length ? Math.round(bMoves.reduce((a, b) => a + b.quality.acc, 0) / bMoves.length) : null;
+
+    const setRing = (arcId, txtId, subId, acc, count) => {
+      const arc = document.getElementById(arcId);
+      const txt = document.getElementById(txtId);
+      const sub = document.getElementById(subId);
+      if (arc) arc.setAttribute('stroke-dashoffset', acc === null ? circ.toFixed(2) : (circ * (1 - acc / 100)).toFixed(2));
+      if (txt) txt.textContent = acc === null ? '—' : `${acc}%`;
+      if (sub) sub.textContent = count === 0 ? 'কোনো চাল হয়নি' : `${count} টি চাল বিশ্লেষিত`;
+    };
+    setRing('ringWhiteArc', 'ringWhiteText', 'ringWhiteSub', wAcc, wMoves.length);
+    setRing('ringBlackArc', 'ringBlackText', 'ringBlackSub', bAcc, bMoves.length);
+
+    // Material sparkline
+    const svg = document.getElementById('materialChart');
+    const meta = document.getElementById('materialMeta');
+    const pts = materialHistory.length ? materialHistory : [0];
+    const cur = pts[pts.length - 1];
+    if (meta) meta.textContent = cur === 0 ? 'সমতা (0)' : (cur > 0 ? `সাদা +${cur}` : `কালো +${-cur}`);
+    if (!svg) return;
+
+    const W = 420, H = 90, padL = 28, padR = 12, padT = 10, padB = 14;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const mid = padT + plotH / 2;
+    const maxM = Math.max(5, ...pts.map(v => Math.abs(v)));
+
+    if (pts.length < 2) {
+      svg.innerHTML = `<line x1="${padL}" y1="${mid}" x2="${W - padR}" y2="${mid}" stroke="#cbd5e1" stroke-dasharray="4 3" stroke-width="1"/>
+        <text x="${padL + plotW/2}" y="${mid - 6}" text-anchor="middle" fill="#64748b" font-size="10" font-family="Noto Sans Bengali, sans-serif">ম্যাটেরিয়াল ব্যালেন্স চার্ট</text>`;
+      return;
+    }
+
+    const stepX = plotW / Math.max(1, pts.length - 1);
+    let d = '';
+    for (let i = 0; i < pts.length; i++) {
+      const x = padL + i * stepX;
+      const y = mid - (pts[i] / maxM) * (plotH / 2 - 4);
+      d += (i === 0 ? 'M' : ' L') + `${x.toFixed(1)},${y.toFixed(1)}`;
+    }
+    const lastX = padL + (pts.length - 1) * stepX;
+    const lastY = mid - (cur / maxM) * (plotH / 2 - 4);
+    const area = `${d} L${lastX.toFixed(1)},${mid.toFixed(1)} L${padL},${mid.toFixed(1)} Z`;
+
+    svg.innerHTML = `
+      <line x1="${padL}" y1="${mid}" x2="${W - padR}" y2="${mid}" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/>
+      <text x="${padL - 5}" y="${padT + 8}" text-anchor="end" font-size="8" fill="#64748b" font-family="Inter, sans-serif">+${maxM}</text>
+      <text x="${padL - 5}" y="${mid + 3}" text-anchor="end" font-size="8" fill="#64748b" font-family="Inter, sans-serif">0</text>
+      <text x="${padL - 5}" y="${padT + plotH}" text-anchor="end" font-size="8" fill="#64748b" font-family="Inter, sans-serif">-${maxM}</text>
+      <path d="${area}" fill="rgba(14,116,144,0.16)"/>
+      <path d="${d}" fill="none" stroke="#0e7490" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="${lastX.toFixed(1)}" cy="${lastY.toFixed(1)}" r="3.5" fill="#0e7490" stroke="#fff" stroke-width="1.5"/>
+    `;
+  }
+
+  function updateKpiStrip() {
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setTxt('kpiMoves', moveHistory.length);
+    setTxt('kpiPhase', getGamePhaseLabel(state.board));
+    if (depthHistory.length > 0) {
+      const avgD = (depthHistory.reduce((a, b) => a + b, 0) / depthHistory.length).toFixed(1);
+      setTxt('kpiAvgDepth', avgD);
+    } else {
+      setTxt('kpiAvgDepth', '—');
+    }
+    const wMoves = moveHistory.filter(m => m.color === 'w' && typeof m.drop === 'number');
+    const bMoves = moveHistory.filter(m => m.color === 'b' && typeof m.drop === 'number');
+    setTxt('kpiAcplW', wMoves.length ? Math.round(wMoves.reduce((a, m) => a + m.drop, 0) / wMoves.length) + ' cp' : '—');
+    setTxt('kpiAcplB', bMoves.length ? Math.round(bMoves.reduce((a, m) => a + m.drop, 0) / bMoves.length) + ' cp' : '—');
   }
 
   function renderMoveList() {
@@ -2301,10 +3233,11 @@
       isRunning = false;
       clearTimeout(aiTimer);
       btnSP.textContent = '▶ নতুন ফাইট';
-      btnSP.disabled = true;
+      btnSP.disabled = false;
+      recordGameResult(status.winner);
       if (status.winner === 'draw') {
         banner.classList.add('draw');
-        txt.textContent = `খেলা শেষ: ${status.reason}`;
+        txt.textContent = `½-½ খেলা ড্র: ${status.reason}`;
       } else {
         banner.classList.add('win');
         const winnerName = status.winner === 'w' ? `সাদা (Elo ${wElo})` : `কালো (Elo ${bElo})`;
@@ -2340,10 +3273,23 @@
     const k = posKey(state);
     state.posCounts[k] = (state.posCounts[k] || 0) + 1;
 
-    const status = getGameStatus(state);
+    let status = getGameStatus(state);
     let evalCP = evalInfo && typeof evalInfo.evalWhiteCP === 'number'
       ? evalInfo.evalWhiteCP
       : evaluateBoard(state.board);
+
+    const matDiff = computeMaterialDiff(state.board);
+
+    // Equal-Elo Draw Rule: when both sides share the exact same Elo in AI vs AI,
+    // a sustained dead-even position concludes as an official ½-½ Equal-Strength Draw!
+    if (!status.over && equalEloDrawRule && mode === 'aivai' && wElo === bElo) {
+      const balancedEval = Math.abs(evalCP) <= 25 && Math.abs(matDiff) === 0;
+      const sustainedEqual = (state.halfMove >= 20 && balancedEval) || (moveHistory.length >= 26 && balancedEval);
+      if (sustainedEqual) {
+        forcedDrawReason = `সমশক্তি সমতা — উভয়ের Elo ${wElo} (ড্র)`;
+        status = getGameStatus(state);
+      }
+    }
 
     if (status.over) {
       if (status.winner === 'w') evalCP = 99990;
@@ -2352,11 +3298,18 @@
     }
 
     const prevCP = evalHistory[evalHistory.length - 1];
-    const drop = moverColor === 'w' ? Math.max(0, prevCP - evalCP) : Math.max(0, evalCP - prevCP);
+    const drop = status.over && status.winner === 'draw'
+      ? 0
+      : Math.min(1000, moverColor === 'w' ? Math.max(0, prevCP - evalCP) : Math.max(0, evalCP - prevCP));
     const quality = classifyMove(drop);
+    const moveDepth = evalInfo && evalInfo.depth ? evalInfo.depth : null;
+    if (moveDepth) depthHistory.push(moveDepth);
 
-    moveHistory.push({ san, from: m.from, to: m.to, color: moverColor, prevState: prevSnapshot, evalCP, quality });
+    const wdl = cpToWinProb(evalCP);
+    moveHistory.push({ san, from: m.from, to: m.to, color: moverColor, prevState: prevSnapshot, evalCP, quality, drop, depth: moveDepth, materialDiff: matDiff, wdl });
     evalHistory.push(evalCP);
+    materialHistory.push(matDiff);
+    wdlHistory.push(wdl);
     lastMove = { from: m.from, to: m.to };
     hintArrow = null;
     selectedSq = -1;
@@ -2371,7 +3324,7 @@
     const commentEl = document.getElementById('analysisComment');
     if (status.over) {
       commentEl.textContent = status.winner === 'draw'
-        ? `খেলাটি সমতায় শেষ হয়েছে (${status.reason})।`
+        ? `খেলাটি সমতায় (½-½) শেষ হয়েছে — ${status.reason}।`
         : `${status.winner === 'w' ? 'সাদা' : 'কালো'} জিতেছে (${status.reason})!`;
     } else if (quality.label === 'ব্লান্ডার') {
       commentEl.textContent = `${moverColor === 'w' ? 'সাদা' : 'কালো'} ${san} চালে বড় ভুল (ব্লান্ডার) করেছে!`;
@@ -2522,10 +3475,16 @@
     clearTimeout(aiTimer);
     isRunning = false;
     isThinking = false;
+    forcedDrawReason = null;
+    gameRecorded = false;
     state = createInitialState();
     state.posCounts[posKey(state)] = 1;
     moveHistory = [];
     evalHistory = [0];
+    materialHistory = [0];
+    const exp = eloToExpectedWDL(wElo, bElo);
+    wdlHistory = [{ w: exp.w, d: exp.d, b: exp.b }];
+    depthHistory = [];
     lastMove = null;
     hintArrow = null;
     selectedSq = -1;
@@ -2544,11 +3503,16 @@
     if (moveHistory.length === 0 || isThinking) return;
     clearTimeout(aiTimer);
     isRunning = false;
+    forcedDrawReason = null;
+    gameRecorded = false;
     const steps = (mode === 'hvai' && moveHistory.length >= 2 && state.turn === humanColor) ? 2 : 1;
     for (let i = 0; i < steps && moveHistory.length > 0; i++) {
       const last = moveHistory.pop();
       state = last.prevState;
       evalHistory.pop();
+      if (materialHistory.length > 1) materialHistory.pop();
+      if (wdlHistory.length > 1) wdlHistory.pop();
+      if (last.depth && depthHistory.length > 0) depthHistory.pop();
     }
     lastMove = moveHistory.length > 0 ? { from: moveHistory[moveHistory.length-1].from, to: moveHistory[moveHistory.length-1].to } : null;
     hintArrow = null;
@@ -2595,11 +3559,33 @@
 
   document.getElementById('btnStartPause').addEventListener('click', () => {
     ensureAudio();
-    if (getGameStatus(state).over) return;
+    if (getGameStatus(state).over) {
+      resetGame();
+      isRunning = true;
+      updateStatusUI();
+      if (isCurrentTurnAI()) scheduleNextAI(80);
+      return;
+    }
     isRunning = !isRunning;
     updateStatusUI();
     if (isRunning && isCurrentTurnAI()) scheduleNextAI(80);
     else clearTimeout(aiTimer);
+  });
+
+  document.getElementById('btnDraw').addEventListener('click', () => {
+    ensureAudio();
+    if (getGameStatus(state).over) return;
+    forcedDrawReason = wElo === bElo
+      ? `সমশক্তি সমতা — উভয়ের Elo ${wElo} (ড্র)`
+      : 'সমঝোতায় ড্র (½-½)';
+    clearTimeout(aiTimer);
+    isRunning = false;
+    isThinking = false;
+    evalHistory.push(0);
+    wdlHistory.push({ w: 0, d: 100, b: 0 });
+    renderEvalAndChart(0);
+    updateStatusUI();
+    showToast('খেলাটি ½-½ ড্র ঘোষণা করা হয়েছে!');
   });
 
   document.getElementById('btnStep').addEventListener('click', () => {
@@ -2662,8 +3648,29 @@
   document.getElementById('btnTheme').addEventListener('click', () => {
     themeIdx = (themeIdx + 1) % THEMES.length;
     document.body.className = THEMES[themeIdx];
+    try { localStorage.setItem('royal_chess_theme', THEMES[themeIdx]); } catch (e) {}
     const names = ['পান্না সবুজ', 'ক্লাসিক কাঠ', 'রয়্যাল স্লেট'];
     showToast(`বোর্ড থিম: ${names[themeIdx]}`);
+  });
+
+  document.getElementById('btnEqualElo').addEventListener('click', () => {
+    bElo = wElo;
+    document.getElementById('bEloSlider').value = wElo;
+    updateEloUI();
+    showToast(`উভয় পক্ষের Elo সমান (${wElo}) — ড্র জোন সক্রিয়!`);
+  });
+
+  document.getElementById('equalEloDrawToggle').addEventListener('change', (e) => {
+    equalEloDrawRule = !!e.target.checked;
+    updateEloUI();
+    showToast(equalEloDrawRule ? 'সমান ইলো = ড্র নিয়ম চালু হয়েছে' : 'সমান ইলো = ড্র নিয়ম বন্ধ হয়েছে');
+  });
+
+  document.getElementById('btnResetScore').addEventListener('click', () => {
+    scoreStats = { w: 0, d: 0, b: 0 };
+    saveScoreboard();
+    renderScoreboard();
+    showToast('ম্যাচ স্কোরবোর্ড রিসেট হয়েছে');
   });
 
   document.getElementById('wEloSlider').addEventListener('input', (e) => {
@@ -2708,6 +3715,7 @@
   } catch(e) {}
 
   // Init
+  renderScoreboard();
   updateEloUI();
   initLocalStockfish(true);
   renderBoard();
